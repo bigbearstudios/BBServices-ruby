@@ -31,6 +31,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Relax the gemspec Ruby floor for this run
         run: sed -i "s/required_ruby_version = '>= [0-9.]*'/required_ruby_version = '>= 2.5.0'/" bbservices.gemspec
+      - name: Drop the lockfile on Ruby 2.5, as the Bundler it pins needs Ruby 2.6 or later
+        if: matrix.ruby-version == '2.5'
+        run: rm Gemfile.lock
       - name: Set up Ruby ${{ matrix.ruby-version }}
         uses: ruby/setup-ruby@v1
         with:
@@ -50,6 +53,7 @@ jobs:
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: head
+          bundler: latest # the Bundler pinned in Gemfile.lock (2.4.6) is too old for Ruby head
           bundler-cache: true
       - name: Run tests
         run: bundle exec rspec
