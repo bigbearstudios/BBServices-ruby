@@ -74,7 +74,7 @@ module BBServices
     def then(*args, &block)
       raise BBServices::ServiceMustRunBeforeChainingError if !self.ran?
 
-      BBServices::ServiceChain.new(self).then(block)
+      BBServices::ServiceChain.new(self).then(&block)
     end
 
     # Returns true/false on if the service has been ran

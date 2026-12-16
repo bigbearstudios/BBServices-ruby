@@ -78,3 +78,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - BBServices::Extensions::WithParams - removed the complete module
 - rubocop, guard-rspec as dependencies
 - coverage report / pipeline icons from the README.md
+
+## [Unreleased]
+### Changed
+
+- Changed the minimum supported Ruby version from 3.2 to 3.3 (3.2 is end of life). CI now tests Ruby 3.3, 3.4 and 4.0
+- Changed the development dependencies to ranges (rspec ~> 3.13, simplecov ~> 0.22)
+
+### Fixed
+
+- Fixed BBServices::Service#then - it raised an ArgumentError instead of chaining, as the block was passed as an argument

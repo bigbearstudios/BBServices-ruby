@@ -18,6 +18,51 @@ RSpec.describe BBServices::Service do
     end
   end
 
+  describe '#then' do
+    context 'when the service has not been run' do
+      it 'should raise a ServiceMustRunBeforeChainingError' do
+        expect { TestService.new.then { TestService.run } }
+          .to raise_error(BBServices::ServiceMustRunBeforeChainingError)
+      end
+    end
+
+    context 'when the service has run successfully' do
+      subject { TestService.run.then { TestService.run } }
+
+      it { expect(subject).to be_a(BBServices::ServiceChain) }
+      it { expect(subject.services.length).to be(2) }
+      it { expect(subject.successful?).to be(true) }
+
+      it 'should yield the chain to the block' do
+        yielded = nil
+        TestService.run.then { |chain| yielded = chain; TestService.run }
+
+        expect(yielded).to be_a(BBServices::ServiceChain)
+      end
+
+      it 'should allow further chaining' do
+        chain = TestService.run.then { TestService.run }.then { TestService.run }
+
+        expect(chain.services.length).to be(3)
+      end
+    end
+
+    context 'when the service has failed' do
+      it 'should not run the block and should report the failure' do
+        chain = UnsuccessfulTestService.run.then { |c| raise 'should not be called' }
+
+        expect(chain.services.length).to be(1)
+        expect(chain.errors.length).to be(1)
+      end
+    end
+
+    context 'when the block does not return a service' do
+      it 'should raise a ServiceExpectedError' do
+        expect { TestService.run.then { :not_a_service } }.to raise_error(BBServices::ServiceExpectedError)
+      end
+    end
+  end
+
   context 'with an extended TestService' do
     let(:test_param) { { a:1 } }
 

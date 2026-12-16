@@ -8,7 +8,7 @@ Gem::Specification.new do |spec|
   spec.homepage = 'https://github.com/bigbearstudios/bbservices-ruby'
   spec.summary = 'A simple PDO service library for Ruby'
 
-  spec.required_ruby_version = '>= 3.2.0'
+  spec.required_ruby_version = '>= 3.3.0'
 
   spec.files = ['lib/bbservices.rb']
   spec.files += Dir['lib/**/*.rb']
