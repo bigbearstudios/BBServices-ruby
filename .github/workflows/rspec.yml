@@ -49,11 +49,12 @@ jobs:
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
+      - name: Drop the lockfile, as Bundler would switch to the 2.4.6 it pins, which fails on Ruby head
+        run: rm Gemfile.lock
       - name: Set up Ruby head
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: head
-          bundler: latest # the Bundler pinned in Gemfile.lock (2.4.6) is too old for Ruby head
           bundler-cache: true
       - name: Run tests
         run: bundle exec rspec
