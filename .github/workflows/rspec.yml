@@ -18,7 +18,7 @@ jobs:
         run: bundle exec rspec
 
   # Informational: finds out what happens on Rubies older than the gem supports. A failure here
-  # does not fail the workflow. The gemspec floor is relaxed for these runs only, as otherwise
+  # does not fail the workflow. The gemspec floor and SimpleCov range are relaxed for these runs only, as otherwise
   # Bundler would refuse to install the gem.
   run-rspec-tests-older-rubies:
     runs-on: ubuntu-22.04
@@ -31,6 +31,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Relax the gemspec Ruby floor for this run
         run: sed -i "s/required_ruby_version = '>= [0-9.]*'/required_ruby_version = '>= 2.7.0'/" bbservices.gemspec
+      - name: Relax SimpleCov and drop the lockfile, as SimpleCov 1.x needs Ruby 3.3 or later
+        run: |
+          sed -i "s/'simplecov', '~> [0-9.]*'/'simplecov', '>= 0.22'/" bbservices.gemspec
+          rm Gemfile.lock
       - name: Set up Ruby ${{ matrix.ruby-version }}
         uses: ruby/setup-ruby@v1
         with:

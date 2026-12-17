@@ -81,6 +81,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.1.1] - 2026-12-17
+### Added
+
+- Added source code, changelog and bug tracker links to the gem metadata, so they show on the RubyGems page
+- Added the LICENSE, README.md and CHANGELOG to the packaged gem
+- Added a gem description, and required MFA to publish the gem (rubygems_mfa_required)
+
+### Fixed
+
+- Fixed the security contact address in SECURITY.md (development@, not developement@)
+
+### Changed
+
+- Changed the gem summary to say PORO (plain old Ruby object) rather than PDO
+- Changed the development dependency SimpleCov from ~> 0.22 to ~> 1.3 (development only, no change for users of the gem)
+- Changed the older Ruby CI jobs (2.7, 3.0, 3.2) to relax the SimpleCov range, as SimpleCov 1.x needs Ruby 3.3 or later
+
 ## [4.1.0] - 2026-12-17
 ### Added
 

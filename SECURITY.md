@@ -13,7 +13,7 @@ Only the latest published version of BBServices receives security fixes.
 
 **Please do not open a public GitHub issue for security vulnerabilities.**
 
-Report vulnerabilities by emailing **developement@bigbearstudios.co.uk** with the subject line `[bbservices] Security Vulnerability`.
+Report vulnerabilities by emailing **development@bigbearstudios.co.uk** with the subject line `[bbservices] Security Vulnerability`.
 
 Include as much of the following as possible:
 
