@@ -2,7 +2,7 @@
 
 Gem::Specification.new do |spec|
   spec.name = 'bbservices'
-  spec.version = '4.0.1'
+  spec.version = '4.1.0'
   spec.authors = 'Stuart Farnaby, Big Bear Studios'
   spec.license = 'MIT'
   spec.homepage = 'https://github.com/bigbearstudios/bbservices-ruby'

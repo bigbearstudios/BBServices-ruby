@@ -26,14 +26,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ruby-version: ['2.5', '2.7', '3.0', '3.2']
+        ruby-version: ['2.7', '3.0', '3.2']
     steps:
       - uses: actions/checkout@v4
       - name: Relax the gemspec Ruby floor for this run
-        run: sed -i "s/required_ruby_version = '>= [0-9.]*'/required_ruby_version = '>= 2.5.0'/" bbservices.gemspec
-      - name: Drop the lockfile on Ruby 2.5, as the Bundler it pins needs Ruby 2.6 or later
-        if: matrix.ruby-version == '2.5'
-        run: rm Gemfile.lock
+        run: sed -i "s/required_ruby_version = '>= [0-9.]*'/required_ruby_version = '>= 2.7.0'/" bbservices.gemspec
       - name: Set up Ruby ${{ matrix.ruby-version }}
         uses: ruby/setup-ruby@v1
         with:

@@ -80,10 +80,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - coverage report / pipeline icons from the README.md
 
 ## [Unreleased]
+
+## [4.1.0] - 2026-12-17
+### Added
+
+- Added a Supported Ruby versions section to the README
+
 ### Changed
 
 - Changed the minimum supported Ruby version from 3.2 to 3.3 (3.2 is end of life). CI now tests Ruby 3.3, 3.4 and 4.0
 - Changed the development dependencies to ranges (rspec ~> 3.13, simplecov ~> 0.22)
+- Changed the CI to also test Ruby 2.7, 3.0 and 3.2 (informational only, these are below the supported minimum). Ruby 2.5 is no longer tested
 
 ### Fixed
 

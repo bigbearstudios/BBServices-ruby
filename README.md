@@ -6,6 +6,7 @@
   - [Table of Contents](#table-of-contents)
   - [Introduction](#introduction)
   - [Installation](#installation)
+  - [Supported Ruby Versions](#supported-ruby-versions)
   - [Usage](#usage)
     - [Quick Start](#quick-start)
     - [Params](#params)
@@ -40,6 +41,16 @@ Add it to your Gemfile:
 ``` ruby
 gem 'bbservices'
 ```
+
+## Supported Ruby Versions
+
+| Ruby | Status |
+| --- | --- |
+| 3.3, 3.4, 4.0 | Supported. Tested in CI and required by the gem (`required_ruby_version >= 3.3.0`) |
+| 2.7, 3.0, 3.2 | Not supported, but the test suite passes. The gem will not install on these by default, so they are only tested in CI with the Ruby requirement relaxed |
+| 2.5 and older | Not supported and not tested |
+
+We test against Ruby `head` in CI to catch problems early, but this is informational only.
 
 ## Usage
 
